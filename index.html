@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>김소명 | Java 백엔드 개발자 포트폴리오</title>
+    <meta
+      name="description"
+      content="꾸준히 성장하는 백엔드 개발자 김소명의 포트폴리오입니다. 안정성과 확장성을 중시하는 서버·데이터 설계 경험을 소개합니다."
+    />
+    <meta
+      property="og:title"
+      content="김소명 | Java 백엔드 개발자 포트폴리오"
+    />
+    <meta
+      property="og:description"
+      content="안정적이고 확장 가능한 시스템을 만드는 백엔드 개발자"
+    />
+    <meta
+      property="og:image"
+      content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Crect width='100%25' height='100%25' fill='%23fff4d6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='60' font-family='system-ui, -apple-system, Segoe UI, Roboto, Noto Sans KR, Arial' fill='%23222'%3EKim Somyung • Java Backend%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      /* --- CSS Reset (조심스럽게) --- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      /* --- Design Tokens --- */
+      :root {
+        --bg: #fffaf0; /* 전체 배경 톤 */
+        --surface: #ffffff; /* 카드/섹션 배경 */
+        --text: #1a1a1a; /* 기본 텍스트 */
+        --muted: #6b7280; /* 보조 텍스트 */
+        --primary: #ffd76a; /* 브랜드 노랑 */
+        --primary-ink: #473c1d; /* 노랑 대비 텍스트 */
+        --accent: #6ea8fe; /* 포인트 블루 */
+        --success: #7dd3a7; /* 포인트 민트 */
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --radius-lg: 20px; /* 큰 라운드 */
+        --radius-md: 14px; /* 중간 라운드 */
+        --radius-sm: 10px; /* 작은 라운드 */
+        --container: 1180px; /* 고정 너비 */
+      }
+
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: 20px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid #eee;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.9rem 1.1rem;
+        border-radius: 14px;
+        border: 1px solid #1111;
+        background: #111;
+        color: #fff;
+        font-weight: 700;
+        transition: 0.2s ease;
+        box-shadow: var(--shadow);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        opacity: 0.95;
+      }
+      .btn.ghost {
+        background: #fff;
+        color: #111;
+        border-color: #ddd;
+      }
+      .btn.sun {
+        background: var(--primary);
+        color: var(--primary-ink);
+        border-color: #0000;
+      }
+
+      /* --- Header --- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(180%) blur(8px);
+        background: rgba(255, 250, 240, 0.7);
+        border-bottom: 1px solid #f0e9cf;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 800;
+      }
+      .brand .mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--primary), #ffeaaa);
+      }
+      .nav ul {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .nav a {
+        padding: 0.5rem 0.8rem;
+        border-radius: 10px;
+      }
+      .nav a:hover {
+        background: #ffffffcc;
+      }
+      .nav-actions {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .hamburger {
+        display: none;
+        border: 1px solid #ddd;
+        background: #fff;
+        border-radius: 10px;
+        padding: 0.5rem 0.7rem;
+      }
+
+      /* Mobile menu */
+      .mobile {
+        display: none;
+      }
+
+      /* --- Hero --- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 24px 0 16px;
+      }
+      .hero .shell {
+        background: linear-gradient(180deg, #fff3c7, #ffefd7);
+        border: 1px solid #f4e5b2;
+        border-radius: var(--radius-lg);
+        padding: 44px 28px;
+        box-shadow: var(--shadow);
+      }
+      .hero .content {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 26px;
+      }
+      .hero h1 {
+        font-size: clamp(28px, 3.2vw, 44px);
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+      .hero p {
+        color: #4b5563;
+        margin: 0 0 22px;
+      }
+      .hero .cta {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .hero-illust {
+        aspect-ratio: 16/10;
+        background: conic-gradient(
+          from 180deg,
+          #fff 0 25%,
+          #fffbef 0 50%,
+          #fff5d2 0 75%,
+          #fff 0
+        );
+        border-radius: 16px;
+        border: 1px dashed #f0dca2;
+        position: relative;
+      }
+      .chips {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .chip {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 999px;
+        padding: 0.45rem 0.75rem;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+
+      /* floating shapes */
+      .blob {
+        position: absolute;
+        filter: blur(30px);
+        opacity: 0.4;
+      }
+      .blob.one {
+        width: 300px;
+        height: 300px;
+        background: #ffd76a;
+        top: -70px;
+        right: -60px;
+        border-radius: 50%;
+      }
+      .blob.two {
+        width: 220px;
+        height: 220px;
+        background: #8ad5b3;
+        bottom: -60px;
+        left: -50px;
+        border-radius: 40% 60% 70% 30%;
+      }
+
+      /* --- Quick actions --- */
+      .section {
+        padding: 36px 0;
+      }
+      .section h2 {
+        font-size: clamp(22px, 2.4vw, 30px);
+        margin: 0 0 18px;
+      }
+      .grid-actions {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 12px;
+      }
+      .action {
+        background: var(--surface);
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 14px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .action .ico {
+        width: 38px;
+        height: 38px;
+        margin: 0 auto 8px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #f8fafc;
+        border: 1px solid #f1f5f9;
+      }
+      .action span {
+        font-weight: 700;
+      }
+
+      /* --- Skill highlights (pastel cards) --- */
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .skill-card {
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        border: 1px solid #eee;
+        position: relative;
+      }
+      .skill-card:nth-child(1) {
+        background: #e7fff3;
+      }
+      .skill-card:nth-child(2) {
+        background: #eef3ff;
+      }
+      .skill-card:nth-child(3) {
+        background: #fff0f0;
+      }
+      .skill-card:nth-child(4) {
+        background: #fffbe6;
+      }
+      .skill-title {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .skill-desc {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* --- Projects (cards row) --- */
+      .cards-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid #eee;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .card .thumb {
+        background: linear-gradient(135deg, #e1eeff, #fff);
+        aspect-ratio: 16/9;
+        display: grid;
+        place-items: center;
+      }
+      .card h3 {
+        margin: 14px 16px 6px;
+        font-size: 1.05rem;
+      }
+      .card p {
+        margin: 0 16px 12px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .card .meta {
+        display: flex;
+        gap: 0.4rem;
+        padding: 0 16px 16px;
+        flex-wrap: wrap;
+      }
+
+      /* --- Content row --- */
+      .content-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+      .content-item {
+        background: var(--surface);
+        border: 1px dashed #e5e7eb;
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .content-item .label {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      /* --- Footer --- */
+      footer {
+        margin-top: 20px;
+        background: #fff;
+        border-top: 1px solid #eee;
+      }
+      .foot {
+        padding: 26px 0;
+        display: grid;
+        grid-template-columns: 2fr 1.2fr 1.2fr;
+        gap: 20px;
+      }
+      .foot small {
+        color: var(--muted);
+      }
+      .foot .links {
+        display: grid;
+        gap: 8px;
+      }
+
+      /* --- Tech icons (inline SVG size) --- */
+      .tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tech .badge {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #eee;
+        padding: 0.45rem 0.6rem;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      .tech svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* --- Utilities --- */
+      .muted {
+        color: var(--muted);
+      }
+      .center {
+        display: grid;
+        place-items: center;
+      }
+      .pill {
+        border-radius: 999px;
+      }
+
+      /* --- Responsive --- */
+      @media (max-width: 1100px) {
+        .grid-actions {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        .skills {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cards-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .content-row {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .hero .content {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .grid-actions {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .cards-row {
+          grid-template-columns: 1fr;
+        }
+        .content-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .hamburger {
+          display: inline-flex;
+        }
+        .nav ul {
+          display: none;
+        }
+        .mobile {
+          display: none;
+          border-top: 1px solid #eee;
+        }
+        .mobile.open {
+          display: block;
+        }
+        .mobile ul {
+          list-style: none;
+          margin: 0;
+          padding: 10px 20px;
+          display: grid;
+          gap: 6px;
+        }
+        .mobile a {
+          display: block;
+          padding: 10px 12px;
+          background: #fff;
+          border: 1px solid #eee;
+          border-radius: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="visually-hidden">본문 바로가기</a>
+
+    <!-- SVG Symbols: 간단한 경량 아이콘 세트 -->
+    <svg width="0" height="0" style="position: absolute; visibility: hidden">
+      <symbol id="ico-java" viewBox="0 0 24 24">
+        <path
+          d="M12 2c2.5 2.2-2.5 3.6 0 5.4 2.3-1.3 4-2.6 2.8-4.6M7 16c.6 1.7 9.4 1.7 10 0 .7-2.1-1.7-2.5-3.4-2.2-1.7.3-4.1-.1-4.8 2.2z"
+          fill="currentColor"
+        />
+        <ellipse cx="12" cy="19" rx="6.8" ry="1.6" fill="currentColor" />
+      </symbol>
+      <symbol id="ico-leaf" viewBox="0 0 24 24">
+        <path
+          d="M21 3S9 3 5.5 6.5 3 15 8 19s10.5 1.5 13-1c0 0-2.5-9 0-15z"
+          fill="currentColor"
+        />
+        <path
+          d="M7 14c2-1 5-3 7-6"
+          stroke="#fff"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="ico-db" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" fill="currentColor" />
+        <path
+          d="M4 5v9c0 1.7 3.6 3 8 3s8-1.3 8-3V5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </symbol>
+      <symbol id="ico-docker" viewBox="0 0 24 24">
+        <rect x="3" y="11" width="4" height="4" rx="1" fill="currentColor" />
+        <rect x="8" y="11" width="4" height="4" rx="1" fill="currentColor" />
+        <rect x="13" y="11" width="4" height="4" rx="1" fill="currentColor" />
+        <rect x="8" y="6" width="4" height="4" rx="1" fill="currentColor" />
+        <path
+          d="M2 16c1.5 3 5 4 8.5 4 6 0 8.5-2 10-4"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="ico-redis" viewBox="0 0 24 24">
+        <path d="M3 8l9-4 9 4-9 4-9-4zm0 4l9 4 9-4" fill="currentColor" />
+        <circle cx="10" cy="8" r="1" fill="#fff" />
+        <path d="M13 7l2 2 2-2" stroke="#fff" stroke-width="1.5" fill="none" />
+      </symbol>
+      <symbol id="ico-aws" viewBox="0 0 24 24">
+        <path
+          d="M4 16c3.5 4 12.5 4 16 0"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+        <path
+          d="M6 7c1.5-2 4.5-2 6 0 1.5-2 4.5-2 6 0"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="ico-github" viewBox="0 0 24 24">
+        <path
+          d="M12 .8a11.2 11.2 0 00-3.5 21.8c.5.1.7-.2.7-.5v-2c-3 .7-3.6-1.4-3.6-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.7.1-.7.1-.7 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.6.4-1 .7-1.3-2.4-.3-4.9-1.2-4.9-5.4 0-1.2.4-2.1 1-2.8-.1-.3-.5-1.5.1-3 0 0 .9-.3 3 1.1a10.4 10.4 0 015.4 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.7.1 3 .6.7 1 1.6 1 2.8 0 4.2-2.5 5-5 5.3.4.3.8 1 .8 2v3c0 .3.2.6.7.5A11.2 11.2 0 0012 .8z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="ico-mail" viewBox="0 0 24 24">
+        <path
+          d="M3 6h18v12H3z"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+        <path
+          d="M3 7l9 7 9-7"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="ico-doc" viewBox="0 0 24 24">
+        <path
+          d="M6 3h9l4 4v14H6z"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+        <path
+          d="M15 3v5h5"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="ico-phone" viewBox="0 0 24 24">
+        <path
+          d="M6 2h4l2 5-3 2c1 2.5 3.5 5 6 6l2-3 5 2v4c0 1-1 2-2 2A18 18 0 012 8c0-1 1-2 2-2z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="ico-top" viewBox="0 0 24 24">
+        <path
+          d="M12 5l7 7H5l7-7zm0 6v8"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+    </svg>
+
+    <header>
+      <nav class="nav container" aria-label="주 메뉴">
+        <a class="brand" href="#">
+          <span class="mark" aria-hidden="true"></span>
+          <span>김소명 / Backend Developer</span>
+        </a>
+        <ul>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#skills">기술 스택</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn ghost" href="#projects">포트폴리오 보기</a>
+          <button class="hamburger" id="menuBtn" aria-label="메뉴 열기">
+            ≡
+          </button>
+        </div>
+      </nav>
+      <div class="mobile" id="mobileNav">
+        <ul>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#skills">기술 스택</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <!-- Hero -->
+      <section class="hero" id="about" aria-labelledby="hero-title">
+        <div class="shell">
+          <div class="content">
+            <div>
+              <span class="tag" aria-label="역할">백엔드 개발자</span>
+              <h1 id="hero-title">
+                안정적이고 확장 가능한 <br /><strong>Java 백엔드</strong>를
+                만듭니다
+              </h1>
+              <p>
+                MySQL/Redis를 활용한 데이터 설계와 트랜잭션 처리,
+                <strong>Spring Boot</strong> 기반 REST API, 컨테이너 환경
+                배포까지
+                <span class="muted">전 과정을 책임지는</span> 개발자입니다.
+              </p>
+              <div class="tech" aria-label="핵심 기술">
+                <span class="badge"
+                  ><svg><use href="#ico-java" /></svg>Java</span
+                >
+                <span class="badge"
+                  ><svg><use href="#ico-leaf" /></svg>Spring Boot</span
+                >
+                <span class="badge"
+                  ><svg><use href="#ico-db" /></svg>MySQL</span
+                >
+                <span class="badge"
+                  ><svg><use href="#ico-redis" /></svg>Redis</span
+                >
+                <span class="badge"
+                  ><svg><use href="#ico-docker" /></svg>Docker</span
+                >
+                <span class="badge"
+                  ><svg><use href="#ico-aws" /></svg>AWS</span
+                >
+              </div>
+              <div class="cta" style="margin-top: 16px">
+                <a class="btn sun" href="#projects">대표 프로젝트</a>
+                <a class="btn ghost" href="#contact">연락하기</a>
+              </div>
+            </div>
+            <div
+              class="hero-illust center"
+              role="img"
+              aria-label="시스템 아키텍처 일러스트"
+            >
+              <div style="display: grid; gap: 8px; width: 76%">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 8px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      text-align: center;
+                      font-weight: 700;
+                    "
+                  >
+                    Spring Boot
+                  </div>
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      text-align: center;
+                      font-weight: 700;
+                    "
+                  >
+                    Spring Security
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 8px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      text-align: center;
+                    "
+                  >
+                    Docker
+                  </div>
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      text-align: center;
+                    "
+                  >
+                    Apache Kafka
+                  </div>
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      text-align: center;
+                    "
+                  >
+                    AWS
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 2fr 1fr;
+                    gap: 8px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                    "
+                  >
+                    <svg style="width: 22px; height: 22px">
+                      <use href="#ico-db" />
+                    </svg>
+                    MySQL
+                  </div>
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #eee;
+                      border-radius: 12px;
+                      padding: 10px;
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                    "
+                  >
+                    <svg style="width: 22px; height: 22px">
+                      <use href="#ico-redis" />
+                    </svg>
+                    Redis
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="blob one"></div>
+          <div class="blob two"></div>
+        </div>
+      </section>
+
+      <!-- Skill highlights -->
+      <section class="section" id="skills" aria-labelledby="skill-title">
+        <h2 id="skill-title">기술 스택</h2>
+        <div class="skills">
+          <article class="skill-card">
+            <div class="skill-title">
+              <svg style="width: 22px; height: 22px">
+                <use href="#ico-java" />
+              </svg>
+              Java & Spring
+            </div>
+            <p class="skill-desc">
+              Spring Boot · Spring MVC · 데이터 유효성 검증 · 예외/상태코드 처리
+              · REST API 설계.
+            </p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-title">
+              <svg style="width: 22px; height: 22px">
+                <use href="#ico-db" />
+              </svg>
+              RDB 설계/튜닝
+            </div>
+            <p class="skill-desc">
+              정규화/비정규화, 인덱스 설계, 실행계획 분석, 페이지네이션/검색
+              최적화.
+            </p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-title">
+              <svg style="width: 22px; height: 22px">
+                <use href="#ico-redis" />
+              </svg>
+              캐시 & 동시성
+            </div>
+            <p class="skill-desc">
+              Redis 기반 캐시/분산락, <strong>FOR UPDATE</strong> 비관적 락,
+              비동기 병렬 처리(CompletableFuture).
+            </p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-title">
+              <svg style="width: 22px; height: 22px">
+                <use href="#ico-docker" />
+              </svg>
+              운영 & 배포
+            </div>
+            <p class="skill-desc">
+              Docker Compose, 헬스체크/프로브, 로깅/모니터링, AWS 기초
+              인프라(S3/EC2/RDS) 연동.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section" id="projects" aria-labelledby="proj-title">
+        <h2 id="proj-title">대표 프로젝트</h2>
+        <div class="cards-row">
+          <article class="card">
+            <div class="thumb">
+              <div class="tech">
+                <span class="badge"
+                  ><svg><use href="#ico-leaf" /></svg>Spring</span
+                ><span class="badge"
+                  ><svg><use href="#ico-db" /></svg>MySQL</span
+                >
+              </div>
+            </div>
+            <h3>도서 관리 REST API</h3>
+            <p>
+              JPA 기반 CRUD · 검색(제목/저자) · 페이지네이션 · 전역
+              예외/상태코드 표준화 · Swagger 문서화.
+            </p>
+            <div class="meta">
+              <span class="tag">JWT 보안</span>
+              <span class="tag">테스트코드</span>
+              <span class="tag">Docker Compose</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb">
+              <div class="tech">
+                <span class="badge"
+                  ><svg><use href="#ico-redis" /></svg>Redis</span
+                ><span class="badge"
+                  ><svg><use href="#ico-docker" /></svg>Docker</span
+                >
+              </div>
+            </div>
+            <h3>피킹/출고 모니터링</h3>
+            <p>
+              WCS 물류 도메인. 재고/피킹 상태 실시간 대시보드,
+              <strong>FOR UPDATE</strong> 동시성 제어, 캐시 적중률 85%.
+            </p>
+            <div class="meta">
+              <span class="tag">Batch + Scheduler</span>
+              <span class="tag">지표/알림</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb">
+              <div class="tech">
+                <span class="badge"
+                  ><svg><use href="#ico-aws" /></svg>AWS</span
+                ><span class="badge"
+                  ><svg><use href="#ico-db" /></svg>RDS</span
+                >
+              </div>
+            </div>
+            <h3>고객 이벤트 로깅 서비스</h3>
+            <p>
+              API Gateway → 수집 서버 → S3/Parquet 적재 파이프라인. 샤딩키
+              설계로 <span class="muted">쓰기 병목</span> 감소.
+            </p>
+            <div class="meta">
+              <span class="tag">Retry/Dead Letter</span>
+              <span class="tag">지속가능 아키텍처</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact / CTA -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">연락하기</h2>
+        <div class="cards-row">
+          <article class="card" style="min-height: 220px">
+            <div
+              class="thumb center"
+              style="background: linear-gradient(135deg, #fff5d7, #fff)"
+            >
+              <svg style="width: 42px; height: 42px">
+                <use href="#ico-mail" />
+              </svg>
+            </div>
+            <h3>이메일</h3>
+            <p>
+              협업 제안, 채용 문의를 환영합니다. 버튼을 누르면 주소가
+              복사됩니다.
+            </p>
+            <div class="meta">
+              <button
+                class="btn"
+                id="copyMail"
+                data-mail="dev.kimsomyung@example.com"
+              >
+                이메일 복사
+              </button>
+            </div>
+          </article>
+          <article class="card" style="min-height: 220px">
+            <div
+              class="thumb center"
+              style="background: linear-gradient(135deg, #e6f6ff, #fff)"
+            >
+              <svg style="width: 42px; height: 42px">
+                <use href="#ico-github" />
+              </svg>
+            </div>
+            <h3>GitHub</h3>
+            <p>
+              학습/프로덕션 코드를 정리하고 있습니다. 주요 프로젝트를 확인해
+              보세요.
+            </p>
+            <div class="meta">
+              <a
+                class="btn ghost"
+                href="https://github.com/"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub 열기</a
+              >
+            </div>
+          </article>
+          <article class="card" style="min-height: 220px">
+            <div
+              class="thumb center"
+              style="background: linear-gradient(135deg, #e9ffe9, #fff)"
+            >
+              <svg style="width: 42px; height: 42px">
+                <use href="#ico-doc" />
+              </svg>
+            </div>
+            <h3>이력서</h3>
+            <p>
+              PDF 이력서를 요청해 주세요. 포지션에 맞춰 맞춤형 버전을
+              전달드립니다.
+            </p>
+            <div class="meta">
+              <a
+                class="btn sun"
+                href="#"
+                onclick="alert('이력서 요청은 이메일로 부탁드립니다!')"
+                >요청 안내</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot">
+        <div>
+          <strong>김소명 / Backend Developer</strong>
+          <p class="muted">
+            © <span id="year"></span> Somyoung Kim. 모든 권리 보유.
+          </p>
+        </div>
+        <div class="links">
+          <small
+            >이 페이지는 하나의 HTML 파일로 제작된 반응형 포트폴리오
+            샘플입니다.</small
+          >
+          <small>접근성: 키보드 포커스/명도 대비/대체 텍스트 고려</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button
+      id="toTop"
+      aria-label="맨 위로"
+      style="
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        border: none;
+        padding: 0.75rem 0.9rem;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        background: #111;
+        color: #fff;
+        display: none;
+      "
+    >
+      <svg style="width: 18px; height: 18px"><use href="#ico-top" /></svg>
+    </button>
+
+    <script>
+      // 모바일 메뉴 토글
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+      menuBtn?.addEventListener("click", () =>
+        mobileNav.classList.toggle("open")
+      );
+
+      // 연도 표시
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // 이메일 복사
+      const copyBtn = document.getElementById("copyMail");
+      copyBtn?.addEventListener("click", async (e) => {
+        const mail = e.currentTarget.getAttribute("data-mail");
+        try {
+          await navigator.clipboard.writeText(mail);
+          e.currentTarget.textContent = "복사 완료!";
+        } catch {
+          alert("복사에 실패했습니다. 직접 복사해 주세요: " + mail);
+        }
+      });
+
+      // Top 버튼
+      const toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", () => {
+        toTop.style.display = window.scrollY > 560 ? "inline-flex" : "none";
+      });
+      toTop.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
+    </script>
+  </body>
+</html>
